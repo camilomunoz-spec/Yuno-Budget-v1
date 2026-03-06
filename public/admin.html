@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuno Budget Q2-26 — Finance Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="page-header admin-header">
+    <div class="header-logo">yuno</div>
+    <div class="header-info">
+      <h1>Budget Q2-26 — Finance Dashboard</h1>
+    </div>
+    <div class="header-period">Apr / May / Jun 2026</div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('status')">Status by Area</button>
+    <button class="tab-btn" onclick="showTab('pl')">Consolidated P&L</button>
+    <button class="tab-btn export-btn" onclick="exportExcel()">Export Excel ↓</button>
+  </div>
+
+  <!-- Tab: Status -->
+  <div id="tab-status" class="tab-content">
+    <table class="data-table admin-table" id="status-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Type</th>
+          <th>Leader</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody id="status-body">
+        <tr><td colspan="6" class="empty-row">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tab: P&L Consolidado -->
+  <div id="tab-pl" class="tab-content" style="display:none">
+    <div class="pl-legend">
+      <span class="legend-item baseline-dot">Baseline (monthly avg)</span>
+      <span class="legend-item budget-dot">Budget Q2-26</span>
+      <span class="legend-item delta-pos">Δ Increase vs baseline</span>
+      <span class="legend-item delta-neg">Δ Decrease vs baseline</span>
+    </div>
+    <table class="data-table pl-table" id="pl-table">
+      <thead>
+        <tr>
+          <th>Category (P&L)</th>
+          <th class="num-col">Baseline / month</th>
+          <th class="num-col">April</th>
+          <th class="num-col">May</th>
+          <th class="num-col">June</th>
+          <th class="num-col">Total Q2</th>
+          <th class="num-col">Δ vs Baseline</th>
+        </tr>
+      </thead>
+      <tbody id="pl-body">
+        <tr><td colspan="7" class="empty-row">Loading…</td></tr>
+      </tbody>
+      <tfoot id="pl-foot"></tfoot>
+    </table>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    const ADMIN_TOKEN = new URLSearchParams(window.location.search).get('token') || '';
+    initAdminDashboard(ADMIN_TOKEN);
+
+    function showTab(name) {
+      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).style.display = 'block';
+      event.target.classList.add('active');
+    }
+
+    function exportExcel() {
+      window.location.href = '/admin/export?token=' + ADMIN_TOKEN;
+    }
+  </script>
+</body>
+</html>

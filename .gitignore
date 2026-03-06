@@ -1,0 +1,7 @@
+node_modules/
+budget.db
+*.db-shm
+*.db-wal
+verify_latam.js
+verify2.js
+.env

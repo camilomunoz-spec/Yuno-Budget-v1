@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuno Budget Q2-26</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="loading" class="loading-screen">
+      <div class="spinner"></div>
+      <p>Loading your budget form…</p>
+    </div>
+
+    <div id="main" style="display:none">
+      <!-- Header -->
+      <header class="page-header">
+        <div class="header-logo">yuno</div>
+        <div class="header-info">
+          <h1 id="area-name"></h1>
+          <span id="area-badge" class="badge"></span>
+          <span id="area-status" class="status-badge"></span>
+        </div>
+        <div class="header-period">Budget Q2-2026 · Apr / May / Jun</div>
+      </header>
+
+      <!-- Instructions -->
+      <div class="instructions-box" id="instructions-box"></div>
+
+      <!-- Submitted overlay -->
+      <div id="submitted-overlay" class="submitted-overlay" style="display:none">
+        <div class="submitted-card">
+          <div class="check-icon">✓</div>
+          <h2>Budget Submitted</h2>
+          <p>Your budget has been sent to Finance. Contact <strong>Alonso Benavides</strong> if you need to make changes.</p>
+        </div>
+      </div>
+
+      <!-- REGIONAL FORM: P&L-style grid (shown for type=regional) -->
+      <div id="regional-form" style="display:none">
+        <section class="form-section">
+          <div id="payroll-grid"></div>
+        </section>
+        <section class="form-section">
+          <div id="expenses-grid"></div>
+        </section>
+      </div>
+
+      <!-- GLOBAL FORM: legacy add-row style (shown for type=global) -->
+      <div id="global-form" style="display:none">
+
+        <!-- Section 1: Payroll -->
+        <section class="form-section">
+          <div class="section-header">
+            <h2>1 · Payroll</h2>
+            <p class="section-desc">Include all people in your team for Q2-26. Add new hires planned for the quarter.</p>
+          </div>
+          <div class="baseline-block" id="baseline-hc-block">
+            <div class="baseline-label">Reference — Baseline Payroll (Jan 2026)</div>
+            <table class="data-table baseline-table" id="baseline-hc-table">
+              <thead>
+                <tr><th>Name</th><th>Role</th><th>Salary / month (USD)</th><th>Region</th></tr>
+              </thead>
+              <tbody id="baseline-hc-body">
+                <tr><td colspan="4" class="empty-row">No baseline payroll data</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="budget-block">
+            <div class="budget-label">Budget Q2-26 — Enter your payroll below</div>
+            <table class="data-table entry-table" id="hc-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Name <span class="req">*</span></th>
+                  <th>Role</th>
+                  <th>Salary / month</th>
+                  <th>Currency</th>
+                  <th>Type</th>
+                  <th>Start month</th>
+                  <th id="hc-region-th">Region</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="hc-body"></tbody>
+            </table>
+            <button class="btn-add" onclick="addHcRow()">+ Add person</button>
+          </div>
+        </section>
+
+        <!-- Section 2: Expenses -->
+        <section class="form-section">
+          <div class="section-header">
+            <h2>2 · Expenses</h2>
+            <p class="section-desc">Include all non-payroll expenses. Use the frequency selector to defer annual or quarterly payments correctly.</p>
+          </div>
+          <div class="baseline-block" id="baseline-opex-block">
+            <div class="baseline-label">Reference — Baseline Expenses (Jan 2026 monthly avg, USD)</div>
+            <table class="data-table baseline-table" id="baseline-opex-table">
+              <thead>
+                <tr><th>Category (P&L)</th><th>Region</th><th>Baseline / month</th><th>Baseline Q2 (x3)</th></tr>
+              </thead>
+              <tbody id="baseline-opex-body">
+                <tr><td colspan="4" class="empty-row">No baseline expense data</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="budget-block">
+            <div class="budget-label">Budget Q2-26 — Enter your expenses below</div>
+            <table class="data-table entry-table opex-table" id="opex-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>P&L Category <span class="req">*</span></th>
+                  <th>Vendor / Tool</th>
+                  <th>Description</th>
+                  <th id="opex-region-th">Region</th>
+                  <th>Frequency</th>
+                  <th>Amount <span class="req">*</span></th>
+                  <th>Currency</th>
+                  <th>Apr</th><th>May</th><th>Jun</th>
+                  <th>Total Q2</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="opex-body"></tbody>
+            </table>
+            <button class="btn-add" onclick="addOpexRow()">+ Add expense</button>
+          </div>
+        </section>
+
+      </div><!-- /global-form -->
+
+      <!-- Action buttons -->
+      <div class="action-bar" id="action-bar">
+        <button class="btn-secondary" onclick="saveDraft()">Save draft</button>
+        <button class="btn-primary" onclick="submitBudget()">Submit to Finance →</button>
+        <span id="save-msg" class="save-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    const TOKEN = window.location.pathname.split('/').pop();
+    initDirectorForm(TOKEN);
+  </script>
+</body>
+</html>
