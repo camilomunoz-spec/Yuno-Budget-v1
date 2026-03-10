@@ -45,7 +45,7 @@ db.exec(`
     vendor        TEXT,
     description   TEXT,
     region        TEXT,
-    frequency     TEXT NOT NULL DEFAULT 'monthly' CHECK(frequency IN ('monthly','quarterly','annual')),
+    frequency     TEXT NOT NULL DEFAULT 'monthly' CHECK(frequency IN ('monthly','quarterly','annual','one-time')),
     total_amount  REAL NOT NULL DEFAULT 0,
     apr           REAL NOT NULL DEFAULT 0,
     may           REAL NOT NULL DEFAULT 0,
@@ -172,6 +172,7 @@ function computeMonthlyAmounts(total_amount, frequency) {
     case 'monthly':    return { apr: total_amount, may: total_amount, jun: total_amount };
     case 'quarterly':  return { apr: total_amount / 3, may: total_amount / 3, jun: total_amount / 3 };
     case 'annual':     return { apr: total_amount / 12, may: total_amount / 12, jun: total_amount / 12 };
+    case 'one-time':   return { apr: total_amount, may: 0, jun: 0 };
     default:           return { apr: 0, may: 0, jun: 0 };
   }
 }
