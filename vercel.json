@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/style.css", "dest": "/public/style.css" },
+    { "src": "/app.js", "dest": "/public/app.js" },
+    { "src": "/admin.html", "dest": "/public/admin.html" },
+    { "src": "/director.html", "dest": "/public/director.html" },
+    { "src": "/(.*)", "dest": "/api/index.js" }
+  ]
+}
